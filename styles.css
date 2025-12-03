@@ -1,0 +1,263 @@
+/* =====================================
+   styles.css
+   ===================================== */
+
+:root {
+  --bg: #0b0b0c;
+  --surface: #151518;
+  --border: #2b2f3a;
+  --text: #e9e9ee;
+  --muted: #a6a8ad;
+  --accent: #6ee7ff;
+  --accent-ink: #001018;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Inter,
+    "Helvetica Neue", Arial;
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 20% -10%, #121217, var(--bg));
+}
+
+.container {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+.site-header {
+  padding: 28px 0 8px;
+}
+.title {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.2px;
+}
+.subtitle {
+  color: var(--muted);
+  margin: 6px 0 10px;
+}
+.doc-link a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.doc-link a:hover {
+  text-decoration: underline;
+}
+.section-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+.site-footer {
+  padding: 28px 0 60px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  margin: 18px 0;
+}
+
+.label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+.budget-label {
+  margin-bottom: -30px;
+}
+
+.help-text {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 6px 0 0;
+}
+.footnote {
+  margin-top: 8px;
+}
+
+.input,
+.textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #0f0f12;
+  color: var(--text);
+  outline: none;
+}
+
+.depth-select {
+  margin-top: -40px;
+  margin-bottom: -15px;
+  padding: 17px 18px;
+  height: 150%;
+}
+.input:focus,
+.textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(110, 231, 255, 0.2);
+}
+.textarea {
+  min-height: 53px;
+  resize: vertical;
+}
+
+.seg {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.chip {
+  padding: 14px 26px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.seg input:checked + .chip {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.badge {
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  border-radius: 13px;
+  background: #101217;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.out {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.mono {
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: #0d0f14;
+  border: 1px solid var(--border);
+  overflow: auto;
+  max-height: 420px;
+  white-space: pre-wrap;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.two {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 820px) {
+  .grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.form-row {
+  display: grid;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sp {
+  height: 18px;
+  width: 18px;
+  border: 2px solid var(--border);
+  border-left-color: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+  vertical-align: -3px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.err {
+  color: #ffb4b4;
+}
+.typewriter-caret {
+  border-right: 2px solid var(--accent);
+  animation: caretBlink 1s step-end infinite;
+}
+@keyframes caretBlink {
+  50% {
+    border-color: transparent;
+  }
+}
