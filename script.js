@@ -25,11 +25,12 @@ function buildQuery({
   return `<guidance>
 - Use only bestbuy.com content. Start from: ${categoryUrl}
 - Prefer product detail pages (not category listings).
-- Assume US region and current availability; ONLY in-stock items.
+- ONLY in-stock items.
 - Balance performance per dollar for the stated workloads.
-- If Mac chosen, consider current MacBook/Air/Pro lines; if Windows, consider major OEMs (Dell/Lenovo/ASUS/MSI/HP/Microsoft).
-- If workloads imply gaming/ML/3D, include discrete GPU options; if battery/portability matter, prefer thin-and-light.
-- Return ONE top pick and up to TWO strong alternates. Keep it concise.
+- If Mac chosen, consider current MacBook/Air/Pro lines, if Windows, consider major OEMs (Dell/Lenovo/ASUS/MSI/HP/Microsoft).
+- If workloads imply gaming/ML/simulations, include  GPU options
+- If battery/portability matter, prefer thin-and-light
+- Return ONE top pick and up to TWO strong alternates
 - For each: include name, brief why, typical price, and the exact Best Buy URL.
 </guidance>
 
