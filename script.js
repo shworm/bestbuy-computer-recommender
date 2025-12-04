@@ -2,13 +2,11 @@
    script.js
    ===================================== */
 
-// ---- Configuration ----
 const API_URL = "https://api.linkup.so/v1/search";
 
 const DEFAULT_CATEGORY =
   "https://www.bestbuy.com/site/electronics/computers-pcs/abcat0500000.c?id=abcat0500000";
 
-// ---- DOM references ----
 const form = document.getElementById("qform");
 const submitBtn = document.getElementById("submitBtn");
 const resetBtn = document.getElementById("resetBtn");
@@ -17,7 +15,6 @@ const out = document.getElementById("out");
 const answerEl = document.getElementById("answer");
 const rawEl = document.getElementById("raw");
 
-// ---- Helpers ----
 function buildQuery({
   upgrading,
   platformPref,
